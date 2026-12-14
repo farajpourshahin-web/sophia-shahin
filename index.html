@@ -46,7 +46,9 @@ a{color:#E6C878}a:hover{color:#F3DFA2}
 .pills{opacity:0;pointer-events:none;transition:opacity .8s ease 1.4s}
 .inv.opened .pills{opacity:1;pointer-events:auto}
 .pill{background:transparent;color:#E6C878}
-.inv.flipped .pill-fa,.inv:not(.flipped) .pill-en{background:#E6C878;color:#1A120A}
+.pill{transition:opacity .3s ease,background .3s ease}
+.inv:not(.flipped) .pill-prev,.inv.flipped .pill-next{opacity:.35;pointer-events:none}
+.pill:hover{background:rgba(230,200,120,.12)}
 .pill:hover{border-color:#F3DFA2}
 .days-fa{display:none}.inv.flipped .days-fa{display:block}.inv.flipped .days-en{display:none}
 .ic-note{display:none}.ic-mute{display:flex}.inv.playing .ic-note{display:flex}.inv.playing .ic-mute{display:none}
@@ -142,9 +144,9 @@ a{color:#E6C878}a:hover{color:#F3DFA2}
 </div>
 </div>
 
-<div class="pills" role="group" aria-label="Language" style="position: relative; z-index: 3; display: flex; gap: 10px; margin-top: 4px">
-<button class="pill pill-fa" type="button" data-act="showFa" aria-pressed="" style="min-height: 44px; min-width: 96px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(230,200,120,.6); font-family: IranNastaliq, 'Noto Nastaliq Urdu', serif; font-size: 22px; line-height: 1; cursor: pointer" data-tpl="{&quot;aria-pressed&quot;: &quot;{{faPressed}}&quot;}">فارسی</button>
-<button class="pill pill-en" type="button" data-act="showEn" aria-pressed="" style="min-height: 44px; min-width: 96px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(230,200,120,.6); font-family: 'Cormorant Garamond', Georgia, serif; font-size: 17px; font-weight: 600; letter-spacing: .06em; cursor: pointer" data-tpl="{&quot;aria-pressed&quot;: &quot;{{enPressed}}&quot;}">English</button>
+<div class="pills" role="group" aria-label="صفحه‌ها" dir="rtl" style="position: relative; z-index: 3; display: flex; gap: 12px; margin-top: 4px">
+<button class="pill pill-prev" type="button" data-act="showEn" aria-disabled="" style="min-height: 44px; min-width: 104px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(230,200,120,.6); background: transparent; color: #E6C878; font-family: IranNastaliq, 'Noto Nastaliq Urdu', serif; font-size: 22px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px" data-tpl="{&quot;aria-disabled&quot;: &quot;{{prevDisabled}}&quot;}"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg><span style="position: relative; top: 5px">قبل</span></button>
+<button class="pill pill-next" type="button" data-act="showFa" aria-disabled="" style="min-height: 44px; min-width: 104px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(230,200,120,.6); background: transparent; color: #E6C878; font-family: IranNastaliq, 'Noto Nastaliq Urdu', serif; font-size: 22px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 8px" data-tpl="{&quot;aria-disabled&quot;: &quot;{{nextDisabled}}&quot;}"><span style="position: relative; top: 5px">بعد</span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"></path></svg></button>
 </div>
 <p class="days-en" style="position: relative; z-index: 3; margin: 0; font-size: 15px; letter-spacing: .3em; color: #E6C878"><span data-tpl="{&quot;text&quot;: &quot;{{daysEn}}&quot;}"></span></p>
 <p class="days-fa" lang="fa" dir="rtl" style="position: relative; z-index: 3; margin: 0; font-family: IranNastaliq, 'Noto Nastaliq Urdu', serif; font-size: 23px; line-height: 1.6; color: #E6C878"><span style="font-size: 27px"><span data-tpl="{&quot;text&quot;: &quot;{{daysNum}}&quot;}"></span></span> <span data-tpl="{&quot;text&quot;: &quot;{{daysFaText}}&quot;}"></span></p>
@@ -232,8 +234,8 @@ class Component extends __Base {
       baubleTop: mobile ? '22px' : '40px',
       frontHidden: st.flipped ? 'true' : 'false',
       backHidden: st.flipped ? 'false' : 'true',
-      faPressed: st.flipped ? 'true' : 'false',
-      enPressed: st.flipped ? 'false' : 'true',
+      prevDisabled: st.flipped ? 'false' : 'true',
+      nextDisabled: st.flipped ? 'true' : 'false',
       musicLabel: st.playing ? 'Pause music' : 'Play music',
       daysEn: days > 1 ? days + ' DAYS TO GO' : (days === 1 ? 'TOMORROW' : 'TONIGHT'),
       daysNum: days > 1 ? fa(days) : '',
